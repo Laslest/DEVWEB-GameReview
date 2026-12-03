@@ -11,6 +11,12 @@ def create_app(config_class=Config):
     from .logging_config import configurar_log
     configurar_log(app)
 
+    from .extensions import db
+    db.init_app(app)
+
+    # Importa os models para o SQLAlchemy conhecer as tabelas.
+    from . import models  # noqa: F401
+
     from .routes import main
     app.register_blueprint(main)
 
