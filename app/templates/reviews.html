@@ -1,16 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Reviews | SavePoint{% endblock %}
+{% block title %}Reviews{% endblock %}
+{% block description %}Reviews e avaliações de jogos no portal fictício SavePoint.{% endblock %}
 
-{% block description %}
-Reviews e avaliações de jogos no portal fictício SavePoint.
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Análises</div><h1 class="page-title">Reviews</h1><p>Notas servem como atalho. O texto explica o resto: ritmo, mecânicas, apresentação, desempenho e para quem cada jogo pode funcionar.</p></div></section>
 {% endblock %}
 
 {% block content %}
-
-<section class="page-hero"><div class="container"><div class="eyebrow">Análises</div><h1 class="page-title">Reviews</h1><p>Notas servem como atalho. O texto explica o resto: ritmo, mecânicas, apresentação, desempenho e para quem cada jogo pode funcionar.</p></div></section>
-<main id="conteudo" class="page-shell">
-  <div class="container">
     <div class="section-head"><h2>Últimas análises</h2></div>
     <div class="filter-bar" aria-label="Filtrar reviews por plataforma">
       <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
@@ -32,21 +29,4 @@ Reviews e avaliações de jogos no portal fictício SavePoint.
       <h2>Como funciona a nota?</h2>
       <p class="mb-0">A escala vai de 0 a 10 e é usada apenas para resumir a experiência descrita no texto. A nota não substitui a análise e não tenta afirmar que um jogo é “objetivamente” melhor que outro.</p>
     </section>
-    
-<section class="newsletter" aria-label="Newsletter">
-  <div>
-    <h2>Uma seleção, sem encher sua caixa de entrada.</h2>
-    <p>Cadastre seu e-mail para receber os destaques da semana. Formulário demonstrativo.</p>
-  </div>
-  <form class="newsletter-form" data-newsletter novalidate>
-    <label class="visually-hidden" for="newsletter-email">E-mail</label>
-    <input id="newsletter-email" type="email" placeholder="seuemail@exemplo.com" required>
-    <button type="submit">Cadastrar</button>
-  </form>
-  <div class="form-feedback" data-form-feedback aria-live="polite"></div>
-</section>
-
-  </div>
-</main>
-
 {% endblock %}

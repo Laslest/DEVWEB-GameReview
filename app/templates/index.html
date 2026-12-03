@@ -1,13 +1,9 @@
 {% extends "base.html" %}
 
-{% block title %}Início | SavePoint{% endblock %}
+{% block title %}Início{% endblock %}
+{% block description %}SavePoint é um portal fictício de notícias e reviews de jogos.{% endblock %}
 
-{% block description %}
-SavePoint é um portal fictício de notícias e reviews de jogos.
-{% endblock %}
-
-{% block content %}
-
+{% block hero %}
 <div class="breaking-bar">
   <div class="container px-0 px-sm-3">
     <div class="breaking-inner">
@@ -20,9 +16,9 @@ SavePoint é um portal fictício de notícias e reviews de jogos.
     </div>
   </div>
 </div>
+{% endblock %}
 
-<main id="conteudo" class="page-shell">
-  <div class="container">
+{% block content %}
     <section class="hero-grid" aria-label="Destaques">
       <article class="hero-main" data-searchable>
         <img src="{{ url_for('static', filename='img/arena.svg') }}" alt="Ilustração de uma arena futurista">
@@ -75,21 +71,4 @@ SavePoint é um portal fictício de notícias e reviews de jogos.
         <div class="sidebar-box"><h3>Mais lidas</h3><ol class="rank-list"><li><span class="rank-no">1</span><a href="{{ url_for('main.noticias') }}">Por que jogos de 20 horas voltaram a chamar atenção</a></li><li><span class="rank-no">2</span><a href="{{ url_for('main.noticias') }}">Vale trocar o controle ou só os analógicos?</a></li><li><span class="rank-no">3</span><a href="{{ url_for('main.reviews') }}">Nossas melhores notas do mês</a></li><li><span class="rank-no">4</span><a href="{{ url_for('main.noticias') }}">Cinco ajustes que deixam o PC mais confortável</a></li></ol></div>
       </aside>
     </div>
-    
-<section class="newsletter" aria-label="Newsletter">
-  <div>
-    <h2>Uma seleção, sem encher sua caixa de entrada.</h2>
-    <p>Cadastre seu e-mail para receber os destaques da semana. Formulário demonstrativo.</p>
-  </div>
-  <form class="newsletter-form" data-newsletter novalidate>
-    <label class="visually-hidden" for="newsletter-email">E-mail</label>
-    <input id="newsletter-email" type="email" placeholder="seuemail@exemplo.com" required>
-    <button type="submit">Cadastrar</button>
-  </form>
-  <div class="form-feedback" data-form-feedback aria-live="polite"></div>
-</section>
-
-  </div>
-</main>
-
 {% endblock %}

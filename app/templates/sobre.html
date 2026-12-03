@@ -1,16 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Sobre | SavePoint{% endblock %}
+{% block title %}Sobre{% endblock %}
+{% block description %}Conheça o projeto acadêmico SavePoint e as tecnologias usadas.{% endblock %}
 
-{% block description %}
-Conheça o projeto acadêmico SavePoint e as tecnologias usadas.
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">O projeto</div><h1 class="page-title">Sobre</h1><p>SavePoint é um site estático de notícias e reviews de jogos criado para demonstrar organização editorial, responsividade e interação no front-end.</p></div></section>
 {% endblock %}
 
 {% block content %}
-
-<section class="page-hero"><div class="container"><div class="eyebrow">O projeto</div><h1 class="page-title">Sobre</h1><p>SavePoint é um site estático de notícias e reviews de jogos criado para demonstrar organização editorial, responsividade e interação no front-end.</p></div></section>
-<main id="conteudo" class="page-shell">
-  <div class="container">
     <div class="about-grid">
       <section class="about-copy" id="objetivo" data-searchable>
         <span class="kicker">SavePoint</span>
@@ -45,21 +42,4 @@ Conheça o projeto acadêmico SavePoint e as tecnologias usadas.
       <p>O visual foi pensado a partir de padrões comuns em portais editoriais de games: manchete principal com grande destaque, notícias organizadas por categoria, lista de conteúdo recente, reviews com nota visível e navegação direta. A identidade do SavePoint — nome, cores, ilustrações, textos e composição — foi criada para este projeto.</p>
       <p class="mb-0">A decisão de usar uma linguagem visual mais editorial, com fundo claro, cabeçalho escuro e uma cor de destaque, também ajuda a separar notícia, review, metadados e navegação sem depender de efeitos excessivos.</p>
     </section>
-    
-<section class="newsletter" aria-label="Newsletter">
-  <div>
-    <h2>Uma seleção, sem encher sua caixa de entrada.</h2>
-    <p>Cadastre seu e-mail para receber os destaques da semana. Formulário demonstrativo.</p>
-  </div>
-  <form class="newsletter-form" data-newsletter novalidate>
-    <label class="visually-hidden" for="newsletter-email">E-mail</label>
-    <input id="newsletter-email" type="email" placeholder="seuemail@exemplo.com" required>
-    <button type="submit">Cadastrar</button>
-  </form>
-  <div class="form-feedback" data-form-feedback aria-live="polite"></div>
-</section>
-
-  </div>
-</main>
-
 {% endblock %}

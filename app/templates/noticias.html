@@ -1,16 +1,13 @@
 {% extends "base.html" %}
 
-{% block title %}Notícias | SavePoint{% endblock %}
+{% block title %}Notícias{% endblock %}
+{% block description %}Últimas notícias do universo dos videogames no portal fictício SavePoint.{% endblock %}
 
-{% block description %}
-Últimas notícias do universo dos videogames no portal fictício SavePoint.
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Atualizações e indústria</div><h1 class="page-title">Notícias</h1><p>Uma página para acompanhar lançamentos, atualizações, hardware, tendências e acontecimentos do universo dos videogames.</p></div></section>
 {% endblock %}
 
 {% block content %}
-
-<section class="page-hero"><div class="container"><div class="eyebrow">Atualizações e indústria</div><h1 class="page-title">Notícias</h1><p>Uma página para acompanhar lançamentos, atualizações, hardware, tendências e acontecimentos do universo dos videogames.</p></div></section>
-<main id="conteudo" class="page-shell">
-  <div class="container">
     <div class="editorial-layout">
       <section aria-label="Lista de notícias">
         <article class="news-row" id="pc" data-searchable><img src="{{ url_for('static', filename='img/keyboard.svg') }}" alt="Teclado gamer estilizado"><div><span class="kicker">PC</span><h2><a href="#">Configurações recomendadas nem sempre contam a história inteira</a></h2><p>Antes de mexer no hardware, vale entender resolução, taxa de quadros, armazenamento e o tipo de experiência que você espera.</p><div class="meta"><span>Por Ana Ribeiro</span><span>Hoje, 09:40</span></div></div></article>
@@ -28,21 +25,4 @@
         <div class="sidebar-box"><h3>Cobertura</h3><p class="mb-0 small text-light">O SavePoint publica conteúdo fictício para demonstrar a estrutura editorial do projeto. A organização imita um portal real sem copiar textos de terceiros.</p></div>
       </aside>
     </div>
-    
-<section class="newsletter" aria-label="Newsletter">
-  <div>
-    <h2>Uma seleção, sem encher sua caixa de entrada.</h2>
-    <p>Cadastre seu e-mail para receber os destaques da semana. Formulário demonstrativo.</p>
-  </div>
-  <form class="newsletter-form" data-newsletter novalidate>
-    <label class="visually-hidden" for="newsletter-email">E-mail</label>
-    <input id="newsletter-email" type="email" placeholder="seuemail@exemplo.com" required>
-    <button type="submit">Cadastrar</button>
-  </form>
-  <div class="form-feedback" data-form-feedback aria-live="polite"></div>
-</section>
-
-  </div>
-</main>
-
 {% endblock %}
