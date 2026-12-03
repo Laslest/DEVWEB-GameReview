@@ -17,6 +17,9 @@ def create_app(config_class=Config):
     # Importa os models para o SQLAlchemy conhecer as tabelas.
     from . import models  # noqa: F401
 
+    from .filters import registrar_filtros
+    registrar_filtros(app)
+
     from .routes import main
     app.register_blueprint(main)
 
