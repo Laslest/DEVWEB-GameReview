@@ -105,3 +105,16 @@ class Comentario(db.Model):
 
     def __repr__(self):
         return f"<Comentario {self.id} em review {self.review_id}>"
+
+
+class Inscricao(db.Model):
+    """E-mail cadastrado na newsletter."""
+
+    __tablename__ = "inscricoes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    criado_em = db.Column(db.DateTime, default=datetime.now, nullable=False)
+
+    def __repr__(self):
+        return f"<Inscricao {self.email}>"
