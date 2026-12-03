@@ -8,6 +8,9 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    from .logging_config import configurar_log
+    configurar_log(app)
+
     from .routes import main
     app.register_blueprint(main)
 
