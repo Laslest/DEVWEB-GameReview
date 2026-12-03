@@ -25,3 +25,24 @@ class Usuario(db.Model):
 
     def __repr__(self):
         return f"<Usuario {self.email}>"
+
+
+class Noticia(db.Model):
+    """Notícia publicada no portal."""
+
+    __tablename__ = "noticias"
+
+    id = db.Column(db.Integer, primary_key=True)
+    titulo = db.Column(db.String(200), nullable=False)
+    slug = db.Column(db.String(220), unique=True, nullable=False, index=True)
+    categoria = db.Column(db.String(40), nullable=False, index=True)
+    resumo = db.Column(db.String(300), nullable=False)
+    conteudo = db.Column(db.Text, nullable=False)
+    autor = db.Column(db.String(80), nullable=False)
+    imagem = db.Column(db.String(80), default="controller.svg", nullable=False)
+    leitura_min = db.Column(db.Integer, default=4, nullable=False)
+    destaque = db.Column(db.Boolean, default=False, nullable=False)
+    publicado_em = db.Column(db.DateTime, default=datetime.now, nullable=False, index=True)
+
+    def __repr__(self):
+        return f"<Noticia {self.slug}>"
