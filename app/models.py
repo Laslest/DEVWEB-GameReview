@@ -1,11 +1,12 @@
 from datetime import datetime
 
+from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from .extensions import db
+from .extensions import db, login_manager
 
 
-class Usuario(db.Model):
+class Usuario(UserMixin, db.Model):
     """Leitor cadastrado no site (pode comentar) ou administrador (publica conteúdo)."""
 
     __tablename__ = "usuarios"
@@ -28,6 +29,12 @@ class Usuario(db.Model):
 
     def __repr__(self):
         return f"<Usuario {self.email}>"
+
+
+@login_manager.user_loader
+def carregar_usuario(usuario_id):
+    """Usado pelo Flask-Login para recuperar o usuário salvo na sessão."""
+    return db.session.get(Usuario, int(usuario_id))
 
 
 class Noticia(db.Model):

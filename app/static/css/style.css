@@ -548,3 +548,5 @@ img { max-width: 100%; display: block; }
 .hero-copy h1 a, .hero-copy h2 a, .breaking-track a { color: inherit; text-decoration: none; }
 .hero-copy h1 a:hover, .hero-copy h2 a:hover, .breaking-track a:hover { color: var(--sp-accent); }
 .flash-area { margin-bottom: 1.5rem; }
+.form-box { max-width: 520px; background: var(--sp-surface); border: 1px solid var(--sp-line); padding: clamp(1.25rem, 3vw, 2rem); }
+.form-box .form-label { font-weight: 700; }

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_campo.html" import campo %}
+
+{% block title %}Criar conta{% endblock %}
+
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Conta</div><h1 class="page-title">Criar conta</h1><p>Com uma conta você pode comentar as reviews e participar da conversa.</p></div></section>
+{% endblock %}
+
+{% block content %}
+    <div class="form-box">
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ campo(form.nome, autocomplete="name") }}
+        {{ campo(form.email, autocomplete="email") }}
+        {{ campo(form.senha, autocomplete="new-password") }}
+        {{ campo(form.confirmar, autocomplete="new-password") }}
+        {{ form.enviar(class="btn btn-dark rounded-0 fw-bold px-4") }}
+      </form>
+      <p class="mt-3 mb-0">Já tem conta? <a href="{{ url_for('auth.login') }}">Entrar</a>.</p>
+    </div>
+{% endblock %}

@@ -39,6 +39,16 @@
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link{% if request.endpoint == 'main.sobre' %} active{% endif %}" href="{{ url_for('main.sobre') }}">Sobre</a></li>
+          {% if current_user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ current_user.nome.split()[0] }}</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Sair</a></li>
+            </ul>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link{% if request.endpoint == 'auth.login' %} active{% endif %}" href="{{ url_for('auth.login') }}">Entrar</a></li>
+          {% endif %}
           <li class="nav-item ms-lg-2"><button class="search-toggle" type="button" data-search-toggle aria-expanded="false" aria-label="Abrir busca">⌕</button></li>
         </ul>
       </div>
