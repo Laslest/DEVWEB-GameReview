@@ -1,12 +1,13 @@
 <section class="newsletter" aria-label="Newsletter">
   <div>
     <h2>Uma seleção, sem encher sua caixa de entrada.</h2>
-    <p>Cadastre seu e-mail para receber os destaques da semana. Formulário demonstrativo.</p>
+    <p>Cadastre seu e-mail para receber os destaques da semana.</p>
   </div>
-  <form class="newsletter-form" data-newsletter novalidate>
-    <label class="visually-hidden" for="newsletter-email">E-mail</label>
-    <input id="newsletter-email" type="email" placeholder="seuemail@exemplo.com" required>
+  <form class="newsletter-form" method="post" action="{{ url_for('main.newsletter') }}" novalidate>
+    {{ newsletter_form.hidden_tag() }}
+    <input type="hidden" name="proximo" value="{{ request.path }}">
+    {{ newsletter_form.email.label(class="visually-hidden") }}
+    {{ newsletter_form.email(placeholder="seuemail@exemplo.com", required=True) }}
     <button type="submit">Cadastrar</button>
   </form>
-  <div class="form-feedback" data-form-feedback aria-live="polite"></div>
 </section>

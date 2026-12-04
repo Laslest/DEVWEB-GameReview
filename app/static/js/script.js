@@ -43,22 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('[data-newsletter]').forEach(form => {
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const input = form.querySelector('input[type="email"]');
-      const feedback = form.closest('.newsletter')?.querySelector('[data-form-feedback]');
-      const valid = input && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
-
-      if (feedback) {
-        feedback.textContent = valid
-          ? 'Cadastro simulado com sucesso. Obrigado por acompanhar o SavePoint!'
-          : 'Digite um e-mail válido para continuar.';
-      }
-      if (valid) form.reset();
-    });
-  });
-
   const loadMoreButton = document.querySelector('[data-load-more]');
   if (loadMoreButton) {
     loadMoreButton.addEventListener('click', () => {

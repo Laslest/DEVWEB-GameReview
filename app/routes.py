@@ -1,9 +1,25 @@
-from flask import Blueprint, current_app, render_template, request
+from urllib.parse import urlparse
+
+from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
 from .extensions import db
-from .models import Noticia, Review
+from .forms import NewsletterForm
+from .models import Inscricao, Noticia, Review
 
 main = Blueprint("main", __name__)
+
+
+def destino_seguro(url):
+    """Só aceita redirecionar para caminhos internos do próprio site."""
+    if url and url.startswith("/") and not urlparse(url).netloc and not url.startswith("//"):
+        return url
+    return url_for("main.index")
+
+
+@main.app_context_processor
+def injetar_formularios():
+    # Disponibiliza o form da newsletter em todos os templates (ele fica no rodapé).
+    return {"newsletter_form": NewsletterForm()}
 
 
 @main.route("/")
@@ -84,3 +100,26 @@ def review(slug):
 @main.route("/sobre")
 def sobre():
     return render_template("sobre.html")
+
+
+@main.route("/newsletter", methods=["POST"])
+def newsletter():
+    form = NewsletterForm()
+    destino = destino_seguro(request.form.get("proximo"))
+
+    if not form.validate_on_submit():
+        for erros in form.errors.values():
+            flash(erros[0], "danger")
+        current_app.logger.warning("Newsletter: dados inválidos (%s)", form.errors)
+        return redirect(destino)
+
+    email = form.email.data.strip().lower()
+    if db.session.scalar(db.select(Inscricao).filter_by(email=email)):
+        flash("Este e-mail já está cadastrado na newsletter.", "info")
+        current_app.logger.info("Newsletter: e-mail repetido %s", email)
+    else:
+        db.session.add(Inscricao(email=email))
+        db.session.commit()
+        flash("Cadastro feito com sucesso. Obrigado por acompanhar o SavePoint!", "success")
+        current_app.logger.info("Newsletter: novo inscrito %s", email)
+    return redirect(destino)

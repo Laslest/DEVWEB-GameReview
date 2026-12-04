@@ -11,8 +11,9 @@ def create_app(config_class=Config):
     from .logging_config import configurar_log
     configurar_log(app)
 
-    from .extensions import db
+    from .extensions import csrf, db
     db.init_app(app)
+    csrf.init_app(app)
 
     # Importa os models para o SQLAlchemy conhecer as tabelas.
     from . import models  # noqa: F401
