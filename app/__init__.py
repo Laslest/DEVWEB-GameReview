@@ -31,6 +31,9 @@ def create_app(config_class=Config):
     from .admin import admin
     app.register_blueprint(admin)
 
+    from .errors import registrar_erros
+    registrar_erros(app)
+
     from .commands import registrar_comandos
     registrar_comandos(app)
 

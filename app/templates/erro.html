@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Erro {{ codigo }}{% endblock %}
+
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Game over</div><h1 class="page-title">{{ codigo }}</h1><p>{{ mensagem }}</p></div></section>
+{% endblock %}
+
+{% block content %}
+    <div class="empty-state d-block">
+      <p class="mb-3">Que tal voltar para um ponto de salvamento?</p>
+      <a class="btn btn-dark rounded-0 fw-bold px-4" href="{{ url_for('main.index') }}">Ir para o início</a>
+      <a class="btn btn-outline-dark rounded-0 fw-bold px-4 ms-2" href="{{ url_for('main.reviews') }}">Ver reviews</a>
+    </div>
+{% endblock %}
