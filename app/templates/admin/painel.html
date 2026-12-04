@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "admin/_acoes.html" import acoes %}
 
 {% block title %}Painel administrativo{% endblock %}
 
@@ -24,7 +25,7 @@
               <td><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a>{% if n.destaque %} <span class="badge text-bg-warning">destaque</span>{% endif %}</td>
               <td>{{ n.categoria }}</td>
               <td class="text-nowrap">{{ n.publicado_em.strftime('%d/%m/%Y') }}</td>
-              <td class="text-end text-nowrap"></td>
+              <td class="text-end text-nowrap">{{ acoes(url_for('admin.editar_noticia', noticia_id=n.id), url_for('admin.excluir_noticia', noticia_id=n.id)) }}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -43,7 +44,7 @@
               <td><a href="{{ url_for('main.review', slug=r.slug) }}">{{ r.jogo }}</a></td>
               <td>{{ r.nota_formatada }}</td>
               <td>{{ r.lista_plataformas|map('upper')|join(', ') }}</td>
-              <td class="text-end text-nowrap"></td>
+              <td class="text-end text-nowrap">{{ acoes(url_for('admin.editar_review', review_id=r.id), url_for('admin.excluir_review', review_id=r.id)) }}</td>
             </tr>
             {% endfor %}
           </tbody>

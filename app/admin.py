@@ -87,3 +87,56 @@ def nova_review():
         flash("Review publicada!", "success")
         return redirect(url_for("main.review", slug=review.slug))
     return render_template("admin/form.html", form=form, titulo="Nova review")
+
+
+@admin.route("/noticias/<int:noticia_id>/editar", methods=["GET", "POST"])
+@admin_required
+def editar_noticia(noticia_id):
+    noticia = db.get_or_404(Noticia, noticia_id)
+    form = NoticiaForm(obj=noticia)
+    if form.validate_on_submit():
+        form.populate_obj(noticia)
+        db.session.commit()
+        current_app.logger.info("Notícia editada: %s (por %s)", noticia.slug, current_user.email)
+        flash("Notícia atualizada.", "success")
+        return redirect(url_for("main.noticia", slug=noticia.slug))
+    return render_template("admin/form.html", form=form, titulo="Editar notícia")
+
+
+@admin.route("/noticias/<int:noticia_id>/excluir", methods=["POST"])
+@admin_required
+def excluir_noticia(noticia_id):
+    noticia = db.get_or_404(Noticia, noticia_id)
+    db.session.delete(noticia)
+    db.session.commit()
+    current_app.logger.info("Notícia excluída: %s (por %s)", noticia.slug, current_user.email)
+    flash("Notícia excluída.", "info")
+    return redirect(url_for("admin.painel"))
+
+
+@admin.route("/reviews/<int:review_id>/editar", methods=["GET", "POST"])
+@admin_required
+def editar_review(review_id):
+    review = db.get_or_404(Review, review_id)
+    form = ReviewForm(obj=review)
+    if not form.is_submitted():
+        # No banco é texto ("pc ps5"); no form é uma lista de checkboxes.
+        form.plataformas.data = review.lista_plataformas
+    if form.validate_on_submit():
+        preencher_review(review, form)
+        db.session.commit()
+        current_app.logger.info("Review editada: %s (por %s)", review.slug, current_user.email)
+        flash("Review atualizada.", "success")
+        return redirect(url_for("main.review", slug=review.slug))
+    return render_template("admin/form.html", form=form, titulo="Editar review")
+
+
+@admin.route("/reviews/<int:review_id>/excluir", methods=["POST"])
+@admin_required
+def excluir_review(review_id):
+    review = db.get_or_404(Review, review_id)
+    db.session.delete(review)
+    db.session.commit()
+    current_app.logger.info("Review excluída: %s (por %s)", review.slug, current_user.email)
+    flash("Review excluída (os comentários dela também).", "info")
+    return redirect(url_for("admin.painel"))

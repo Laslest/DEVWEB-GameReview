@@ -1,0 +1,8 @@
+{# Botões Editar/Excluir de uma linha da tabela do painel. #}
+{% macro acoes(editar_url, excluir_url) %}
+<a class="btn btn-sm btn-outline-dark rounded-0" href="{{ editar_url }}">Editar</a>
+<form method="post" action="{{ excluir_url }}" class="d-inline" onsubmit="return confirm('Excluir definitivamente?');">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="btn btn-sm btn-outline-danger rounded-0">Excluir</button>
+</form>
+{% endmacro %}
