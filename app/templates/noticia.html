@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ noticia.titulo }}{% endblock %}
+{% block description %}{{ noticia.resumo }}{% endblock %}
+
+{% block hero %}
+<section class="page-hero">
+  <div class="container">
+    <a class="eyebrow text-decoration-none" href="{{ url_for('main.noticias', categoria=noticia.categoria) }}">{{ noticia.categoria }}</a>
+    <h1 class="article-title">{{ noticia.titulo }}</h1>
+    <p>{{ noticia.resumo }}</p>
+    <div class="meta text-light mt-3"><span>Por {{ noticia.autor }}</span><span>{{ noticia.publicado_em|data_completa }}</span><span>{{ noticia.leitura_min }} min de leitura</span></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+    <div class="editorial-layout">
+      <article class="article-body">
+        <img class="article-cover" src="{{ url_for('static', filename='img/' ~ noticia.imagem) }}" alt="">
+        {% for paragrafo in noticia.conteudo.split('\n\n') %}
+        <p>{{ paragrafo }}</p>
+        {% endfor %}
+        <a class="back-link" href="{{ url_for('main.noticias') }}">← Voltar para notícias</a>
+      </article>
+      <aside>
+        <div class="sidebar-box">
+          <h3>Mais em {{ noticia.categoria }}</h3>
+          {% if relacionadas %}
+          <ol class="rank-list">
+            {% for r in relacionadas %}
+            <li><span class="rank-no">{{ loop.index }}</span><a href="{{ url_for('main.noticia', slug=r.slug) }}">{{ r.titulo }}</a></li>
+            {% endfor %}
+          </ol>
+          {% else %}
+          <p class="mb-0 small text-light">Ainda não há outras notícias nesta categoria.</p>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
+{% endblock %}

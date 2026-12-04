@@ -1,27 +1,51 @@
 {% extends "base.html" %}
 
 {% block title %}Notícias{% endblock %}
-{% block description %}Últimas notícias do universo dos videogames no portal fictício SavePoint.{% endblock %}
+{% block description %}Notícias sobre lançamentos, atualizações e indústria de games no portal fictício SavePoint.{% endblock %}
 
 {% block hero %}
-<section class="page-hero"><div class="container"><div class="eyebrow">Atualizações e indústria</div><h1 class="page-title">Notícias</h1><p>Uma página para acompanhar lançamentos, atualizações, hardware, tendências e acontecimentos do universo dos videogames.</p></div></section>
+<section class="page-hero"><div class="container"><div class="eyebrow">Atualizações e indústria</div><h1 class="page-title">{{ categoria or 'Notícias' }}</h1><p>Uma página para acompanhar lançamentos, atualizações, hardware, tendências e acontecimentos do universo dos videogames.</p></div></section>
 {% endblock %}
 
 {% block content %}
     <div class="editorial-layout">
       <section aria-label="Lista de notícias">
-        <article class="news-row" id="pc" data-searchable><img src="{{ url_for('static', filename='img/keyboard.svg') }}" alt="Teclado gamer estilizado"><div><span class="kicker">PC</span><h2><a href="#">Configurações recomendadas nem sempre contam a história inteira</a></h2><p>Antes de mexer no hardware, vale entender resolução, taxa de quadros, armazenamento e o tipo de experiência que você espera.</p><div class="meta"><span>Por Ana Ribeiro</span><span>Hoje, 09:40</span></div></div></article>
-        <article class="news-row" id="playstation" data-searchable><img src="{{ url_for('static', filename='img/controller.svg') }}" alt="Controle estilizado"><div><span class="kicker">PlayStation</span><h2><a href="#">Bibliotecas digitais mudaram o jeito de revisitar jogos antigos</a></h2><p>Catálogos maiores facilitaram o acesso, mas também deixaram mais difícil decidir o que jogar depois.</p><div class="meta"><span>Por Pedro Martins</span><span>Hoje, 08:15</span></div></div></article>
-        <article class="news-row" id="xbox" data-searchable><img src="{{ url_for('static', filename='img/arena.svg') }}" alt="Arena futurista"><div><span class="kicker">Xbox</span><h2><a href="#">Serviços por assinatura tentam equilibrar descoberta e excesso de opções</a></h2><p>O catálogo é uma vantagem clara, mas curadoria e organização passaram a importar tanto quanto quantidade.</p><div class="meta"><span>Por Lucas Moreira</span><span>Ontem, 18:30</span></div></div></article>
-        <article class="news-row" id="nintendo" data-searchable><img src="{{ url_for('static', filename='img/handheld.svg') }}" alt="Console portátil"><div><span class="kicker">Nintendo</span><h2><a href="#">O retorno do jogo portátil colocou conforto de novo no centro da conversa</a></h2><p>Tamanho da tela, bateria e peso fazem diferença quando a proposta é levar a biblioteca para qualquer lugar.</p><div class="meta"><span>Por Marina Costa</span><span>Ontem, 14:05</span></div></div></article>
-        <article class="news-row" id="consoles" data-searchable><img src="{{ url_for('static', filename='img/city.svg') }}" alt="Cidade estilizada"><div><span class="kicker">Indústria</span><h2><a href="#">Estúdios menores apostam em projetos curtos para reduzir ciclos de produção</a></h2><p>Escopo controlado pode dar mais identidade ao projeto e facilitar ajustes ao longo do desenvolvimento.</p><div class="meta"><span>Por Júlia Nunes</span><span>Segunda, 16:42</span></div></div></article>
-        <article class="news-row" data-searchable><img src="{{ url_for('static', filename='img/retro.svg') }}" alt="Arte retrô"><div><span class="kicker">Indies</span><h2><a href="#">Pixel art continua viva, mas os jogos atuais já não precisam imitar o passado</a></h2><p>Artistas usam as limitações visuais como linguagem, misturando animações modernas e leitura imediata de tela.</p><div class="meta"><span>Por Caio Lopes</span><span>Segunda, 11:10</span></div></div></article>
-        <article class="news-row d-none" data-extra-news data-searchable><img src="{{ url_for('static', filename='img/racing.svg') }}" alt="Corrida estilizada"><div><span class="kicker">Corrida</span><h2><a href="#">Jogos de corrida encontram público entre simulação e partidas rápidas</a></h2><p>Assistências ajustáveis e modos curtos aproximaram estilos de público que antes raramente dividiam o mesmo jogo.</p><div class="meta"><span>Por Pedro Martins</span><span>Domingo, 19:20</span></div></div></article>
-        <article class="news-row d-none" data-extra-news data-searchable><img src="{{ url_for('static', filename='img/fantasy.svg') }}" alt="Fantasia estilizada"><div><span class="kicker">RPG</span><h2><a href="#">RPGs modernos estão aprendendo a indicar menos e comunicar melhor</a></h2><p>Mapas menos congestionados e referências visuais mais claras ajudam o jogador a explorar sem depender de marcadores.</p><div class="meta"><span>Por Marina Costa</span><span>Domingo, 13:15</span></div></div></article>
-        <button class="btn btn-dark rounded-0 mt-4 px-4 py-2 fw-bold" type="button" data-load-more>Carregar mais notícias</button>
+        {% for n in paginacao.items %}
+        <article class="news-row" data-searchable>
+          <img src="{{ url_for('static', filename='img/' ~ n.imagem) }}" alt="">
+          <div>
+            <a class="kicker text-decoration-none" href="{{ url_for('main.noticias', categoria=n.categoria) }}">{{ n.categoria }}</a>
+            <h2><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></h2>
+            <p>{{ n.resumo }}</p>
+            <div class="meta"><span>Por {{ n.autor }}</span><span>{{ n.publicado_em|tempo_relativo }}</span></div>
+          </div>
+        </article>
+        {% else %}
+        <div class="empty-state d-block">Nenhuma notícia encontrada{% if categoria %} em {{ categoria }}{% endif %}.</div>
+        {% endfor %}
+
+        {% if paginacao.pages > 1 %}
+        <nav class="pager mt-4" aria-label="Paginação de notícias">
+          {% if paginacao.has_prev %}
+          <a class="filter-btn" href="{{ url_for('main.noticias', categoria=categoria, pagina=paginacao.prev_num) }}">← Mais recentes</a>
+          {% endif %}
+          <span class="pager-info">Página {{ paginacao.page }} de {{ paginacao.pages }}</span>
+          {% if paginacao.has_next %}
+          <a class="filter-btn" href="{{ url_for('main.noticias', categoria=categoria, pagina=paginacao.next_num) }}">Mais antigas →</a>
+          {% endif %}
+        </nav>
+        {% endif %}
       </section>
       <aside>
-        <div class="sidebar-box"><h3>Agora no site</h3><ol class="rank-list"><li><span class="rank-no">1</span><a href="#pc">Como ler requisitos de um jogo no PC</a></li><li><span class="rank-no">2</span><a href="#nintendo">Por que portáteis voltaram</a></li><li><span class="rank-no">3</span><a href="{{ url_for('main.reviews') }}">Reviews mais recentes</a></li></ol></div>
+        <div class="sidebar-box">
+          <h3>Categorias</h3>
+          <ul class="category-list">
+            <li><a href="{{ url_for('main.noticias') }}" class="{{ 'active' if not categoria }}">Todas</a></li>
+            {% for nome, total in categorias %}
+            <li><a href="{{ url_for('main.noticias', categoria=nome) }}" class="{{ 'active' if nome == categoria }}">{{ nome }} <span>{{ total }}</span></a></li>
+            {% endfor %}
+          </ul>
+        </div>
         <div class="sidebar-box"><h3>Cobertura</h3><p class="mb-0 small text-light">O SavePoint publica conteúdo fictício para demonstrar a estrutura editorial do projeto. A organização imita um portal real sem copiar textos de terceiros.</p></div>
       </aside>
     </div>
