@@ -538,3 +538,10 @@ img { max-width: 100%; display: block; }
 .article-body { background: var(--sp-surface); border: 1px solid var(--sp-line); padding: clamp(1.25rem, 3vw, 2.5rem); font-size: 1.08rem; }
 .article-cover { width: 100%; max-height: 380px; object-fit: cover; margin-bottom: 1.5rem; }
 .back-link { display: inline-block; margin-top: 1rem; font-weight: 900; text-decoration: none; color: var(--sp-accent-dark); }
+.review-hero { display: flex; justify-content: space-between; gap: 2rem; align-items: flex-start; }
+.score-big { font-size: 2.4rem; padding: .9rem 1.1rem; flex-shrink: 0; }
+.comments { background: var(--sp-surface); border: 1px solid var(--sp-line); padding: clamp(1.25rem, 3vw, 2rem); }
+.comments h2 { font-size: 1.4rem; font-weight: 900; }
+.comment { border-top: 1px solid var(--sp-line); padding: .9rem 0; }
+.comment .meta { margin-bottom: .3rem; }
+@media (max-width: 575px) { .review-hero { flex-direction: column; } }

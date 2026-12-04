@@ -9,22 +9,22 @@
 
 {% block content %}
     <div class="section-head"><h2>Últimas análises</h2></div>
-    <div class="filter-bar" aria-label="Filtrar reviews por plataforma">
-      <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
-      <button class="filter-btn" type="button" data-filter="pc">PC</button>
-      <button class="filter-btn" type="button" data-filter="ps5">PS5</button>
-      <button class="filter-btn" type="button" data-filter="xbox">Xbox</button>
-      <button class="filter-btn" type="button" data-filter="switch">Switch</button>
-    </div>
+    <nav class="filter-bar" aria-label="Filtrar reviews por plataforma">
+      <a class="filter-btn text-decoration-none{{ ' active' if plataforma == 'todos' }}" href="{{ url_for('main.reviews') }}">Todos</a>
+      {% for codigo, nome in plataformas.items() %}
+      <a class="filter-btn text-decoration-none{{ ' active' if plataforma == codigo }}" href="{{ url_for('main.reviews', plataforma=codigo) }}">{{ nome }}</a>
+      {% endfor %}
+    </nav>
     <div class="row g-4">
-      <div class="col-md-6 col-lg-4" data-platform="pc ps5" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/racing.svg') }}" alt="Jogo de corrida estilizado"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Corrida</span><h3>Neon Apex encontra ritmo entre velocidade e precisão</h3></div><span class="score">8,6</span></div><p>Direção firme, pistas legíveis e partidas curtas fazem o jogo funcionar bem sem abandonar quem gosta de ajustar cada detalhe.</p><div class="platforms"><span class="platform-tag">PC</span><span class="platform-tag">PS5</span></div></div></article></div>
-      <div class="col-md-6 col-lg-4" data-platform="pc xbox" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/fantasy.svg') }}" alt="Jogo de fantasia estilizado"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">RPG</span><h3>Ashes of Vale sabe quando deixar o mundo falar sozinho</h3></div><span class="score">9,0</span></div><p>Exploração recompensadora e um mundo que evita excesso de explicações são os pontos mais fortes desta aventura.</p><div class="platforms"><span class="platform-tag">PC</span><span class="platform-tag">Xbox</span></div></div></article></div>
-      <div class="col-md-6 col-lg-4" data-platform="switch pc" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/retro.svg') }}" alt="Jogo retrô estilizado"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Ação</span><h3>Bit Brigade transforma limitação em personalidade</h3></div><span class="score">7,8</span></div><p>Curto, direto e visualmente marcante. A repetição aparece no fim, mas não apaga uma boa estreia.</p><div class="platforms"><span class="platform-tag">Switch</span><span class="platform-tag">PC</span></div></div></article></div>
-      <div class="col-md-6 col-lg-4" data-platform="ps5 xbox" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/city.svg') }}" alt="Cidade noturna estilizada"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Aventura</span><h3>After Midnight acerta na atmosfera e tropeça no excesso de tarefas</h3></div><span class="score">7,2</span></div><p>A cidade é ótima de explorar, mas a quantidade de objetivos paralelos enfraquece parte do mistério.</p><div class="platforms"><span class="platform-tag">PS5</span><span class="platform-tag">Xbox</span></div></div></article></div>
-      <div class="col-md-6 col-lg-4" data-platform="switch" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/handheld.svg') }}" alt="Jogo portátil estilizado"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Plataforma</span><h3>Pocket Trails entende perfeitamente sessões de quinze minutos</h3></div><span class="score">8,1</span></div><p>Fases compactas, reinício rápido e bons atalhos fazem dele um jogo muito confortável para levar na mochila.</p><div class="platforms"><span class="platform-tag">Switch</span></div></div></article></div>
-      <div class="col-md-6 col-lg-4" data-platform="pc" data-searchable><article class="review-card"><div class="card-media"><img src="{{ url_for('static', filename='img/keyboard.svg') }}" alt="Teclado estilizado"></div><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Estratégia</span><h3>Signal Room recompensa atenção mais do que velocidade</h3></div><span class="score">8,4</span></div><p>Menus claros e decisões pequenas que se acumulam criam uma experiência de estratégia difícil de largar.</p><div class="platforms"><span class="platform-tag">PC</span></div></div></article></div>
+      {% for r in reviews %}
+      <div class="col-md-6 col-lg-4" data-searchable>
+        {% with mostrar_resumo=True %}{% include "_review_card.html" %}{% endwith %}
+      </div>
+      {% endfor %}
     </div>
-    <div class="empty-state mt-4" data-empty-state>Nenhum review encontrado para este filtro.</div>
+    {% if not reviews %}
+    <div class="empty-state d-block mt-4">Nenhum review encontrado para este filtro.</div>
+    {% endif %}
     <section class="mt-5 about-copy">
       <h2>Como funciona a nota?</h2>
       <p class="mb-0">A escala vai de 0 a 10 e é usada apenas para resumir a experiência descrita no texto. A nota não substitui a análise e não tenta afirmar que um jogo é “objetivamente” melhor que outro.</p>

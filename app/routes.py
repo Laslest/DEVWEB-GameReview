@@ -1,7 +1,7 @@
 from flask import Blueprint, current_app, render_template, request
 
 from .extensions import db
-from .models import Noticia
+from .models import Noticia, Review
 
 main = Blueprint("main", __name__)
 
@@ -45,7 +45,25 @@ def noticia(slug):
 
 @main.route("/reviews")
 def reviews():
-    return render_template("reviews.html")
+    plataforma = request.args.get("plataforma", "todos")
+
+    consulta = db.select(Review).order_by(Review.publicado_em.desc())
+    if plataforma in Review.NOMES_PLATAFORMAS:
+        # plataformas é um texto como "pc ps5"; o espaço extra evita falsos positivos.
+        consulta = consulta.where((" " + Review.plataformas + " ").contains(f" {plataforma} "))
+    else:
+        plataforma = "todos"
+
+    itens = db.session.scalars(consulta).all()
+    current_app.logger.debug("Listando reviews: plataforma=%s, total=%d", plataforma, len(itens))
+    return render_template("reviews.html", reviews=itens, plataforma=plataforma,
+                           plataformas=Review.NOMES_PLATAFORMAS)
+
+
+@main.route("/reviews/<slug>")
+def review(slug):
+    item = db.first_or_404(db.select(Review).filter_by(slug=slug))
+    return render_template("review.html", review=item)
 
 
 @main.route("/sobre")

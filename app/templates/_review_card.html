@@ -1,0 +1,11 @@
+<article class="review-card">
+  <a class="card-media" href="{{ url_for('main.review', slug=r.slug) }}"><img src="{{ url_for('static', filename='img/' ~ r.imagem) }}" alt="Ilustração de {{ r.jogo }}"></a>
+  <div class="card-body-sp">
+    <div class="review-top">
+      <div><span class="kicker">{{ r.genero }}</span><h3><a href="{{ url_for('main.review', slug=r.slug) }}">{{ r.titulo }}</a></h3></div>
+      <span class="score" aria-label="Nota {{ r.nota }} de 10">{{ r.nota_formatada }}</span>
+    </div>
+    {% if mostrar_resumo %}<p>{{ r.resumo }}</p>{% endif %}
+    <div class="platforms">{% for p in r.lista_plataformas %}<span class="platform-tag">{{ r.NOMES_PLATAFORMAS.get(p, p) }}</span>{% endfor %}</div>
+  </div>
+</article>
