@@ -32,10 +32,10 @@
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorias</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="{{ url_for('main.noticias') }}#pc">PC</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('main.noticias') }}#playstation">PlayStation</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('main.noticias') }}#xbox">Xbox</a></li>
-              <li><a class="dropdown-item" href="{{ url_for('main.noticias') }}#nintendo">Nintendo</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.noticias', categoria='PC') }}">PC</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.noticias', categoria='PlayStation') }}">PlayStation</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.noticias', categoria='Xbox') }}">Xbox</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('main.noticias', categoria='Nintendo') }}">Nintendo</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link{% if request.endpoint == 'main.sobre' %} active{% endif %}" href="{{ url_for('main.sobre') }}">Sobre</a></li>
@@ -68,7 +68,7 @@
       </div>
       <div>
         <div class="footer-title">Conteúdo</div>
-        <ul class="footer-links"><li><a href="{{ url_for('main.noticias') }}">Notícias</a></li><li><a href="{{ url_for('main.reviews') }}">Reviews</a></li><li><a href="{{ url_for('main.noticias') }}#pc">PC</a></li><li><a href="{{ url_for('main.noticias') }}#consoles">Consoles</a></li></ul>
+        <ul class="footer-links"><li><a href="{{ url_for('main.noticias') }}">Notícias</a></li><li><a href="{{ url_for('main.reviews') }}">Reviews</a></li><li><a href="{{ url_for('main.noticias', categoria='PC') }}">PC</a></li><li><a href="{{ url_for('main.noticias', categoria='Consoles') }}">Consoles</a></li></ul>
       </div>
       <div>
         <div class="footer-title">Projeto</div>

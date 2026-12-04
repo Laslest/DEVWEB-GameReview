@@ -8,7 +8,22 @@ main = Blueprint("main", __name__)
 
 @main.route("/")
 def index():
-    return render_template("index.html")
+    recentes = db.select(Noticia).order_by(Noticia.publicado_em.desc())
+    destaques = db.session.scalars(recentes.where(Noticia.destaque.is_(True)).limit(3)).all()
+    ids_destaque = [n.id for n in destaques]
+
+    outras = db.session.scalars(recentes.where(Noticia.id.not_in(ids_destaque)).limit(6)).all()
+    reviews_recentes = db.session.scalars(
+        db.select(Review).order_by(Review.publicado_em.desc()).limit(3)).all()
+    melhores = db.session.scalars(db.select(Review).order_by(Review.nota.desc()).limit(4)).all()
+
+    return render_template("index.html",
+                           destaques=destaques,
+                           em_alta=db.session.scalars(recentes.limit(3)).all(),
+                           ultimas=outras[:3],
+                           mais=outras[3:6],
+                           reviews_recentes=reviews_recentes,
+                           melhores=melhores)
 
 
 @main.route("/noticias")

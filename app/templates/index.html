@@ -9,9 +9,9 @@
     <div class="breaking-inner">
       <div class="breaking-label">Em alta</div>
       <div class="breaking-items"><div class="breaking-track" data-breaking-track>
-        <span><b>01</b> O que muda quando um jogo deixa o acesso antecipado</span>
-        <span><b>02</b> Portáteis voltam a disputar espaço com consoles de mesa</span>
-        <span><b>03</b> Cinco indies para colocar na lista</span>
+        {% for n in em_alta %}
+        <span><b>{{ '%02d' % loop.index }}</b> <a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></span>
+        {% endfor %}
       </div></div>
     </div>
   </div>
@@ -19,42 +19,53 @@
 {% endblock %}
 
 {% block content %}
+    {% if destaques %}
+    {% set principal = destaques[0] %}
     <section class="hero-grid" aria-label="Destaques">
       <article class="hero-main" data-searchable>
-        <img src="{{ url_for('static', filename='img/arena.svg') }}" alt="Ilustração de uma arena futurista">
+        <img src="{{ url_for('static', filename='img/' ~ principal.imagem) }}" alt="">
         <div class="hero-copy">
-          <span class="kicker">Especial</span>
-          <h1>Por que os jogos competitivos estão ficando mais fáceis de acompanhar</h1>
-          <div class="meta"><span>Por Marina Costa</span><span>7 min de leitura</span></div>
+          <span class="kicker">{{ principal.categoria }}</span>
+          <h1><a href="{{ url_for('main.noticia', slug=principal.slug) }}">{{ principal.titulo }}</a></h1>
+          <div class="meta"><span>Por {{ principal.autor }}</span><span>{{ principal.leitura_min }} min de leitura</span></div>
         </div>
       </article>
       <div class="hero-side-stack">
+        {% for n in destaques[1:3] %}
         <article class="hero-side" data-searchable>
-          <img src="{{ url_for('static', filename='img/handheld.svg') }}" alt="Ilustração de um videogame portátil">
-          <div class="hero-copy"><span class="kicker">Portáteis</span><h2>O portátil voltou — e agora quer ser seu PC</h2><div class="meta"><span>Há 2 horas</span></div></div>
+          <img src="{{ url_for('static', filename='img/' ~ n.imagem) }}" alt="">
+          <div class="hero-copy"><span class="kicker">{{ n.categoria }}</span><h2><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></h2><div class="meta"><span>{{ n.publicado_em|tempo_relativo }}</span></div></div>
         </article>
-        <article class="hero-side" data-searchable>
-          <img src="{{ url_for('static', filename='img/fantasy.svg') }}" alt="Ilustração de uma paisagem de fantasia">
-          <div class="hero-copy"><span class="kicker">Indies</span><h2>Sete jogos pequenos que merecem uma chance</h2><div class="meta"><span>Há 5 horas</span></div></div>
-        </article>
+        {% endfor %}
       </div>
     </section>
+    {% endif %}
 
     <section class="mb-5">
       <div class="section-head"><h2>Últimas notícias</h2><a href="{{ url_for('main.noticias') }}">Ver todas →</a></div>
       <div class="row g-3">
-        <div class="col-md-6 col-lg-4" data-searchable><article class="news-card"><a class="card-media" href="{{ url_for('main.noticias') }}"><img src="{{ url_for('static', filename='img/city.svg') }}" alt="Cidade noturna estilizada"></a><div class="card-body-sp"><span class="kicker">Lançamentos</span><h3><a href="{{ url_for('main.noticias') }}">Outubro abre espaço para uma sequência de lançamentos menores</a></h3><p>Nem todo mês precisa de um blockbuster. A agenda ganhou variedade com projetos de estúdios independentes.</p><div class="meta"><span>Por Lucas Moreira</span><span>10:20</span></div></div></article></div>
-        <div class="col-md-6 col-lg-4" data-searchable><article class="news-card"><a class="card-media" href="{{ url_for('main.noticias') }}"><img src="{{ url_for('static', filename='img/keyboard.svg') }}" alt="Teclado gamer estilizado"></a><div class="card-body-sp"><span class="kicker">PC</span><h3><a href="{{ url_for('main.noticias') }}">O que observar antes de atualizar o seu setup para um jogo novo</a></h3><p>Resolução, memória e armazenamento costumam pesar mais na experiência do que a ficha técnica sugere.</p><div class="meta"><span>Por Ana Ribeiro</span><span>Ontem</span></div></div></article></div>
-        <div class="col-md-6 col-lg-4" data-searchable><article class="news-card"><a class="card-media" href="{{ url_for('main.noticias') }}"><img src="{{ url_for('static', filename='img/controller.svg') }}" alt="Controle de videogame estilizado"></a><div class="card-body-sp"><span class="kicker">Consoles</span><h3><a href="{{ url_for('main.noticias') }}">Atualizações de sistema: o que realmente muda para quem só quer jogar</a></h3><p>Nem toda atualização traz um recurso visível, mas desempenho e estabilidade continuam no centro da experiência.</p><div class="meta"><span>Por Pedro Martins</span><span>Ontem</span></div></div></article></div>
+        {% for n in ultimas %}
+        <div class="col-md-6 col-lg-4" data-searchable>
+          <article class="news-card">
+            <a class="card-media" href="{{ url_for('main.noticia', slug=n.slug) }}"><img src="{{ url_for('static', filename='img/' ~ n.imagem) }}" alt=""></a>
+            <div class="card-body-sp">
+              <span class="kicker">{{ n.categoria }}</span>
+              <h3><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></h3>
+              <p>{{ n.resumo }}</p>
+              <div class="meta"><span>Por {{ n.autor }}</span><span>{{ n.publicado_em|tempo_relativo }}</span></div>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
       </div>
     </section>
 
     <section class="mb-5">
       <div class="section-head"><h2>Reviews recentes</h2><a href="{{ url_for('main.reviews') }}">Ver notas e análises →</a></div>
       <div class="row g-3">
-        <div class="col-md-6 col-lg-4" data-searchable><article class="review-card"><a class="card-media" href="{{ url_for('main.reviews') }}"><img src="{{ url_for('static', filename='img/racing.svg') }}" alt="Carro de corrida estilizado"></a><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Review</span><h3><a href="{{ url_for('main.reviews') }}">Neon Apex encontra ritmo entre velocidade e precisão</a></h3></div><span class="score" aria-label="Nota 8.6 de 10">8,6</span></div><div class="platforms"><span class="platform-tag">PC</span><span class="platform-tag">PS5</span></div></div></article></div>
-        <div class="col-md-6 col-lg-4" data-searchable><article class="review-card"><a class="card-media" href="{{ url_for('main.reviews') }}"><img src="{{ url_for('static', filename='img/fantasy.svg') }}" alt="Paisagem de fantasia estilizada"></a><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Review</span><h3><a href="{{ url_for('main.reviews') }}">Ashes of Vale sabe quando deixar o mundo falar sozinho</a></h3></div><span class="score" aria-label="Nota 9 de 10">9,0</span></div><div class="platforms"><span class="platform-tag">PC</span><span class="platform-tag">Xbox</span></div></div></article></div>
-        <div class="col-md-6 col-lg-4" data-searchable><article class="review-card"><a class="card-media" href="{{ url_for('main.reviews') }}"><img src="{{ url_for('static', filename='img/retro.svg') }}" alt="Cenário retrô estilizado"></a><div class="card-body-sp"><div class="review-top"><div><span class="kicker">Review</span><h3><a href="{{ url_for('main.reviews') }}">Bit Brigade transforma limitação em personalidade</a></h3></div><span class="score" aria-label="Nota 7.8 de 10">7,8</span></div><div class="platforms"><span class="platform-tag">Switch</span><span class="platform-tag">PC</span></div></div></article></div>
+        {% for r in reviews_recentes %}
+        <div class="col-md-6 col-lg-4" data-searchable>{% include "_review_card.html" %}</div>
+        {% endfor %}
       </div>
     </section>
 
@@ -62,13 +73,23 @@
       <section>
         <div class="section-head"><h2>Mais do SavePoint</h2></div>
         <div class="latest-list">
-          <article class="latest-item" data-searchable><img src="{{ url_for('static', filename='img/handheld.svg') }}" alt="Videogame portátil"><div><span class="kicker">Guia</span><h3><a href="{{ url_for('main.noticias') }}">Portátil, notebook ou console: três jeitos diferentes de jogar fora da mesa</a></h3><div class="meta"><span>6 min de leitura</span></div></div></article>
-          <article class="latest-item" data-searchable><img src="{{ url_for('static', filename='img/keyboard.svg') }}" alt="Teclado"><div><span class="kicker">Tecnologia</span><h3><a href="{{ url_for('main.noticias') }}">120 Hz, 144 Hz, 240 Hz: quando a diferença realmente aparece?</a></h3><div class="meta"><span>5 min de leitura</span></div></div></article>
-          <article class="latest-item" data-searchable><img src="{{ url_for('static', filename='img/retro.svg') }}" alt="Arte retrô"><div><span class="kicker">Opinião</span><h3><a href="{{ url_for('main.noticias') }}">O menu também faz parte do jogo — e a gente percebe quando ele é ruim</a></h3><div class="meta"><span>4 min de leitura</span></div></div></article>
+          {% for n in mais %}
+          <article class="latest-item" data-searchable>
+            <img src="{{ url_for('static', filename='img/' ~ n.imagem) }}" alt="">
+            <div><span class="kicker">{{ n.categoria }}</span><h3><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></h3><div class="meta"><span>{{ n.leitura_min }} min de leitura</span></div></div>
+          </article>
+          {% endfor %}
         </div>
       </section>
       <aside>
-        <div class="sidebar-box"><h3>Mais lidas</h3><ol class="rank-list"><li><span class="rank-no">1</span><a href="{{ url_for('main.noticias') }}">Por que jogos de 20 horas voltaram a chamar atenção</a></li><li><span class="rank-no">2</span><a href="{{ url_for('main.noticias') }}">Vale trocar o controle ou só os analógicos?</a></li><li><span class="rank-no">3</span><a href="{{ url_for('main.reviews') }}">Nossas melhores notas do mês</a></li><li><span class="rank-no">4</span><a href="{{ url_for('main.noticias') }}">Cinco ajustes que deixam o PC mais confortável</a></li></ol></div>
+        <div class="sidebar-box">
+          <h3>Melhores notas</h3>
+          <ol class="rank-list">
+            {% for r in melhores %}
+            <li><span class="rank-no">{{ loop.index }}</span><a href="{{ url_for('main.review', slug=r.slug) }}">{{ r.jogo }} — {{ r.nota_formatada }}</a></li>
+            {% endfor %}
+          </ol>
+        </div>
       </aside>
     </div>
 {% endblock %}

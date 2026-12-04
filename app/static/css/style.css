@@ -545,3 +545,5 @@ img { max-width: 100%; display: block; }
 .comment { border-top: 1px solid var(--sp-line); padding: .9rem 0; }
 .comment .meta { margin-bottom: .3rem; }
 @media (max-width: 575px) { .review-hero { flex-direction: column; } }
+.hero-copy h1 a, .hero-copy h2 a, .breaking-track a { color: inherit; text-decoration: none; }
+.hero-copy h1 a:hover, .hero-copy h2 a:hover, .breaking-track a:hover { color: var(--sp-accent); }
