@@ -128,6 +128,29 @@ def excluir_comentario(comentario_id):
     return redirect(url_for("main.review", slug=slug, _anchor="comentarios"))
 
 
+@main.route("/busca")
+def busca():
+    termo = request.args.get("q", "").strip()
+    noticias, reviews = [], []
+    if termo:
+        padrao = f"%{termo}%"
+        noticias = db.session.scalars(
+            db.select(Noticia)
+            .where(db.or_(Noticia.titulo.ilike(padrao), Noticia.resumo.ilike(padrao),
+                          Noticia.categoria.ilike(padrao)))
+            .order_by(Noticia.publicado_em.desc())
+        ).all()
+        reviews = db.session.scalars(
+            db.select(Review)
+            .where(db.or_(Review.jogo.ilike(padrao), Review.titulo.ilike(padrao),
+                          Review.genero.ilike(padrao)))
+            .order_by(Review.publicado_em.desc())
+        ).all()
+        current_app.logger.info("Busca por '%s': %d notícias, %d reviews",
+                                termo, len(noticias), len(reviews))
+    return render_template("busca.html", termo=termo, noticias=noticias, reviews=reviews)
+
+
 @main.route("/sobre")
 def sobre():
     return render_template("sobre.html")

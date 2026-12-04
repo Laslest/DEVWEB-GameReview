@@ -11,46 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (searchInput) {
-    searchInput.addEventListener('input', (event) => {
-      const term = event.target.value.toLowerCase().trim();
-      document.querySelectorAll('[data-searchable]').forEach(item => {
-        const text = item.textContent.toLowerCase();
-        item.style.display = !term || text.includes(term) ? '' : 'none';
-      });
-    });
-  }
-
-  const filterButtons = document.querySelectorAll('[data-filter]');
-  const reviewItems = document.querySelectorAll('[data-platform]');
-  const emptyState = document.querySelector('[data-empty-state]');
-
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-      const filter = button.dataset.filter;
-      let visible = 0;
-
-      reviewItems.forEach(item => {
-        const platforms = item.dataset.platform.split(' ');
-        const show = filter === 'todos' || platforms.includes(filter);
-        item.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-
-      if (emptyState) emptyState.style.display = visible ? 'none' : 'block';
-    });
-  });
-
-  const loadMoreButton = document.querySelector('[data-load-more]');
-  if (loadMoreButton) {
-    loadMoreButton.addEventListener('click', () => {
-      document.querySelectorAll('[data-extra-news]').forEach(item => item.classList.remove('d-none'));
-      loadMoreButton.remove();
-    });
-  }
-
   document.querySelectorAll('[data-current-year]').forEach(el => {
     el.textContent = new Date().getFullYear();
   });

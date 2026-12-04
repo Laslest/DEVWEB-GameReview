@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Busca{% endblock %}
+
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Busca</div><h1 class="page-title">{{ '“' ~ termo ~ '”' if termo else 'Buscar' }}</h1>
+  <form class="search-page-form mt-3" action="{{ url_for('main.busca') }}" method="get" role="search">
+    <input type="search" name="q" value="{{ termo }}" placeholder="Digite um jogo, assunto ou categoria" aria-label="Termo de busca">
+    <button type="submit">Buscar</button>
+  </form>
+</div></section>
+{% endblock %}
+
+{% block content %}
+    {% if termo %}
+    <p class="text-muted">{{ noticias|length }} notícia(s) e {{ reviews|length }} review(s) encontradas.</p>
+
+    {% if reviews %}
+    <section class="mb-5">
+      <div class="section-head"><h2>Reviews</h2></div>
+      <div class="row g-3">
+        {% for r in reviews %}
+        <div class="col-md-6 col-lg-4">{% include "_review_card.html" %}</div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if noticias %}
+    <section class="mb-5">
+      <div class="section-head"><h2>Notícias</h2></div>
+      {% for n in noticias %}
+      <article class="news-row">
+        <img src="{{ url_for('static', filename='img/' ~ n.imagem) }}" alt="">
+        <div>
+          <span class="kicker">{{ n.categoria }}</span>
+          <h2><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a></h2>
+          <p>{{ n.resumo }}</p>
+          <div class="meta"><span>Por {{ n.autor }}</span><span>{{ n.publicado_em|tempo_relativo }}</span></div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if not noticias and not reviews %}
+    <div class="empty-state d-block">Nada encontrado para “{{ termo }}”. Tente outro termo.</div>
+    {% endif %}
+    {% else %}
+    <p class="text-muted">Digite um termo para buscar.</p>
+    {% endif %}
+{% endblock %}

@@ -557,3 +557,6 @@ img { max-width: 100%; display: block; }
 .checkbox-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .checkbox-list li { display: flex; gap: .4rem; align-items: center; }
 .checkbox-list.is-invalid ~ .invalid-feedback { display: block; }
+.search-page-form { display: flex; gap: .5rem; max-width: 640px; }
+.search-page-form input { flex: 1; padding: .7rem .9rem; border: 0; }
+.search-page-form button { border: 0; background: var(--sp-accent); color: #fff; font-weight: 900; padding: 0 1.2rem; }
