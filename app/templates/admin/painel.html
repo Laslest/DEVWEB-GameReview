@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Painel administrativo{% endblock %}
+
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Administração</div><h1 class="page-title">Painel</h1><p>Gerencie o conteúdo publicado no SavePoint.</p></div></section>
+{% endblock %}
+
+{% block content %}
+    <div class="row g-3 mb-4">
+      {% for nome, total in totais.items() %}
+      <div class="col-6 col-md"><div class="value-card text-center"><span>{{ total }}</span><h3 class="mb-0">{{ nome }}</h3></div></div>
+      {% endfor %}
+    </div>
+
+    <section class="admin-section">
+      <div class="section-head"><h2>Notícias</h2><a href="{{ url_for('admin.nova_noticia') }}">+ Nova notícia</a></div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Título</th><th>Categoria</th><th>Publicada</th><th></th></tr></thead>
+          <tbody>
+            {% for n in noticias %}
+            <tr>
+              <td><a href="{{ url_for('main.noticia', slug=n.slug) }}">{{ n.titulo }}</a>{% if n.destaque %} <span class="badge text-bg-warning">destaque</span>{% endif %}</td>
+              <td>{{ n.categoria }}</td>
+              <td class="text-nowrap">{{ n.publicado_em.strftime('%d/%m/%Y') }}</td>
+              <td class="text-end text-nowrap"></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-head"><h2>Reviews</h2></div>
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Jogo</th><th>Nota</th><th>Plataformas</th><th></th></tr></thead>
+          <tbody>
+            {% for r in reviews %}
+            <tr>
+              <td><a href="{{ url_for('main.review', slug=r.slug) }}">{{ r.jogo }}</a></td>
+              <td>{{ r.nota_formatada }}</td>
+              <td>{{ r.lista_plataformas|map('upper')|join(', ') }}</td>
+              <td class="text-end text-nowrap"></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-head"><h2>Inscritos na newsletter</h2></div>
+      {% if inscritos %}
+      <ul class="list-unstyled mb-0">
+        {% for i in inscritos %}<li>{{ i.email }} <small class="text-muted">— {{ i.criado_em|data_completa }}</small></li>{% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-muted mb-0">Nenhum inscrito ainda.</p>
+      {% endif %}
+    </section>
+{% endblock %}

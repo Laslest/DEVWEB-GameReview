@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_campo.html" import campo %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block hero %}
+<section class="page-hero"><div class="container"><div class="eyebrow">Administração</div><h1 class="page-title">{{ titulo }}</h1></div></section>
+{% endblock %}
+
+{% block content %}
+    <div class="form-box form-box-wide">
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {% for field in form if field.type not in ("CSRFTokenField", "SubmitField", "BooleanField") %}
+          {% if field.type == "TextAreaField" %}
+            {{ campo(field, rows=8) }}
+          {% else %}
+            {{ campo(field) }}
+          {% endif %}
+          {% if field.description %}<div class="form-text mt-n2 mb-3">{{ field.description }}</div>{% endif %}
+        {% endfor %}
+        {% for field in form if field.type == "BooleanField" %}
+        <div class="form-check mb-3">{{ field(class="form-check-input") }} {{ field.label(class="form-check-label") }}</div>
+        {% endfor %}
+        {{ form.enviar(class="btn btn-dark rounded-0 fw-bold px-4") }}
+        <a class="btn btn-link" href="{{ url_for('admin.painel') }}">Cancelar</a>
+      </form>
+    </div>
+{% endblock %}

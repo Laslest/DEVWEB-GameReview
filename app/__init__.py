@@ -28,6 +28,9 @@ def create_app(config_class=Config):
     from .auth import auth
     app.register_blueprint(auth)
 
+    from .admin import admin
+    app.register_blueprint(admin)
+
     from .commands import registrar_comandos
     registrar_comandos(app)
 

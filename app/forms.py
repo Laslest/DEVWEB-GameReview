@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
+from wtforms import (BooleanField, EmailField, IntegerField, PasswordField, SelectField,
+                     StringField, SubmitField, TextAreaField)
+from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange, ValidationError
 
 from .extensions import db
 from .models import Usuario
@@ -57,3 +58,26 @@ class ComentarioForm(FlaskForm):
         Length(min=3, max=1000, message="O comentário deve ter entre 3 e 1000 caracteres."),
     ])
     enviar = SubmitField("Publicar comentário")
+
+
+# Ilustrações disponíveis em app/static/img
+IMAGENS = [
+    ("arena.svg", "Arena"), ("city.svg", "Cidade"), ("controller.svg", "Controle"),
+    ("fantasy.svg", "Fantasia"), ("handheld.svg", "Portátil"), ("keyboard.svg", "Teclado"),
+    ("racing.svg", "Corrida"), ("retro.svg", "Retrô"),
+]
+
+
+class NoticiaForm(FlaskForm):
+    titulo = StringField("Título", validators=[DataRequired(message="Informe o título."), Length(max=200)])
+    categoria = StringField("Categoria", validators=[DataRequired(message="Informe a categoria."), Length(max=40)],
+                            description="Ex.: PC, PlayStation, Xbox, Nintendo, Indies, Indústria")
+    autor = StringField("Autor", validators=[DataRequired(message="Informe o autor."), Length(max=80)])
+    resumo = StringField("Resumo", validators=[DataRequired(message="Escreva um resumo."), Length(max=300)])
+    conteudo = TextAreaField("Conteúdo", validators=[DataRequired(message="Escreva o conteúdo.")],
+                             description="Separe os parágrafos com uma linha em branco.")
+    imagem = SelectField("Ilustração", choices=IMAGENS)
+    leitura_min = IntegerField("Tempo de leitura (min)", default=4,
+                               validators=[NumberRange(min=1, max=60, message="Entre 1 e 60 minutos.")])
+    destaque = BooleanField("Mostrar nos destaques da página inicial")
+    enviar = SubmitField("Salvar notícia")
