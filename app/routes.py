@@ -1,10 +1,11 @@
 from urllib.parse import urlparse
 
-from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
+from flask_login import current_user, login_required
 
 from .extensions import db
-from .forms import NewsletterForm
-from .models import Inscricao, Noticia, Review
+from .forms import ComentarioForm, NewsletterForm
+from .models import Comentario, Inscricao, Noticia, Review
 
 main = Blueprint("main", __name__)
 
@@ -91,10 +92,40 @@ def reviews():
                            plataformas=Review.NOMES_PLATAFORMAS)
 
 
-@main.route("/reviews/<slug>")
+@main.route("/reviews/<slug>", methods=["GET", "POST"])
 def review(slug):
     item = db.first_or_404(db.select(Review).filter_by(slug=slug))
-    return render_template("review.html", review=item)
+    form = ComentarioForm()
+
+    if form.validate_on_submit():
+        if not current_user.is_authenticated:
+            flash("Faça login para comentar.", "warning")
+            return redirect(url_for("auth.login", next=request.path))
+        comentario = Comentario(texto=form.texto.data.strip(), usuario=current_user, review=item)
+        db.session.add(comentario)
+        db.session.commit()
+        current_app.logger.info("Comentário %s criado por %s na review %s",
+                                comentario.id, current_user.email, item.slug)
+        flash("Comentário publicado!", "success")
+        return redirect(url_for("main.review", slug=slug, _anchor="comentarios"))
+
+    return render_template("review.html", review=item, form=form)
+
+
+@main.route("/comentarios/<int:comentario_id>/excluir", methods=["POST"])
+@login_required
+def excluir_comentario(comentario_id):
+    comentario = db.get_or_404(Comentario, comentario_id)
+    if comentario.usuario_id != current_user.id and not current_user.is_admin:
+        current_app.logger.warning("Usuário %s tentou excluir comentário %s de outra pessoa",
+                                   current_user.email, comentario_id)
+        abort(403)
+    slug = comentario.review.slug
+    db.session.delete(comentario)
+    db.session.commit()
+    current_app.logger.info("Comentário %s excluído por %s", comentario_id, current_user.email)
+    flash("Comentário excluído.", "info")
+    return redirect(url_for("main.review", slug=slug, _anchor="comentarios"))
 
 
 @main.route("/sobre")

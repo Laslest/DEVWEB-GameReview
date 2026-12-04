@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField
+from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField, TextAreaField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 
 from .extensions import db
@@ -49,3 +49,11 @@ class LoginForm(FlaskForm):
     senha = PasswordField("Senha", validators=[DataRequired(message="Informe sua senha.")])
     lembrar = BooleanField("Manter conectado")
     enviar = SubmitField("Entrar")
+
+
+class ComentarioForm(FlaskForm):
+    texto = TextAreaField("Seu comentário", validators=[
+        DataRequired(message="Escreva algo antes de enviar."),
+        Length(min=3, max=1000, message="O comentário deve ter entre 3 e 1000 caracteres."),
+    ])
+    enviar = SubmitField("Publicar comentário")

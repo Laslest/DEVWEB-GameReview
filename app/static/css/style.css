@@ -550,3 +550,4 @@ img { max-width: 100%; display: block; }
 .flash-area { margin-bottom: 1.5rem; }
 .form-box { max-width: 520px; background: var(--sp-surface); border: 1px solid var(--sp-line); padding: clamp(1.25rem, 3vw, 2rem); }
 .form-box .form-label { font-weight: 700; }
+.comment-text { white-space: pre-line; }
