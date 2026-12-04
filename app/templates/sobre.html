@@ -4,7 +4,7 @@
 {% block description %}Conheça o projeto acadêmico SavePoint e as tecnologias usadas.{% endblock %}
 
 {% block hero %}
-<section class="page-hero"><div class="container"><div class="eyebrow">O projeto</div><h1 class="page-title">Sobre</h1><p>SavePoint é um site estático de notícias e reviews de jogos criado para demonstrar organização editorial, responsividade e interação no front-end.</p></div></section>
+<section class="page-hero"><div class="container"><div class="eyebrow">O projeto</div><h1 class="page-title">Sobre</h1><p>SavePoint é uma aplicação web de notícias e reviews de jogos, criada em Flask para a disciplina de Desenvolvimento Web.</p></div></section>
 {% endblock %}
 
 {% block content %}
@@ -14,15 +14,19 @@
         <h2 class="mt-3">Um portal fictício com estrutura de site real.</h2>
         <p>O projeto apresenta notícias sobre lançamentos, atualizações e acontecimentos relacionados a jogos, além de reviews de títulos fictícios. A proposta é permitir que o usuário encontre rapidamente os assuntos de interesse e navegue por uma interface confortável em computador, tablet ou celular.</p>
         <p>Em vez de montar uma página única com blocos soltos, o conteúdo foi dividido como em um portal editorial: home com destaques, página de notícias, página de reviews e uma área institucional.</p>
-        <p class="mb-0">Os textos e nomes de jogos usados aqui são demonstrativos. Isso evita copiar matérias de outros portais e mantém o foco da entrega no desenvolvimento do site.</p>
+        <p class="mb-0">Os textos e nomes de jogos usados aqui continuam sendo demonstrativos. Isso evita copiar matérias de outros portais e mantém o foco da entrega no desenvolvimento do site.</p>
       </section>
       <aside class="about-copy" id="tecnologias" data-searchable>
         <h2>Tecnologias utilizadas</h2>
         <ul class="stack-list">
-          <li><span>HTML5</span><span>Estrutura e semântica</span></li>
-          <li><span>CSS3</span><span>Identidade visual e responsividade</span></li>
-          <li><span>JavaScript</span><span>Busca, filtros e interações</span></li>
-          <li><span>Bootstrap 5</span><span>Grid, navbar, dropdown e utilitários</span></li>
+          <li><span>Flask</span><span>Rotas, blueprints e aplicação</span></li>
+          <li><span>Jinja2</span><span>Templates com herança e macros</span></li>
+          <li><span>SQLAlchemy</span><span>Models e banco SQLite</span></li>
+          <li><span>Flask-WTF</span><span>Formulários com validação e CSRF</span></li>
+          <li><span>Flask-Login</span><span>Cadastro, login e área admin</span></li>
+          <li><span>python-dotenv</span><span>Configuração pelo arquivo .env</span></li>
+          <li><span>logging</span><span>Log em arquivo para depuração</span></li>
+          <li><span>Bootstrap 5</span><span>Grid, navbar e componentes</span></li>
         </ul>
       </aside>
     </div>
@@ -30,10 +34,10 @@
     <section class="mt-5">
       <div class="section-head"><h2>O que foi implementado</h2></div>
       <div class="row g-3">
-        <div class="col-md-6 col-lg-3"><article class="value-card"><span>01</span><h3>Quatro páginas</h3><p class="mb-0">A home e três páginas adicionais, todas ligadas pela navegação principal.</p></article></div>
-        <div class="col-md-6 col-lg-3"><article class="value-card"><span>02</span><h3>Menu drop-down</h3><p class="mb-0">Categorias agrupadas no menu com opções para diferentes plataformas.</p></article></div>
-        <div class="col-md-6 col-lg-3"><article class="value-card"><span>03</span><h3>Responsividade</h3><p class="mb-0">Layouts reorganizados para desktop, tablet e celulares com diferentes larguras.</p></article></div>
-        <div class="col-md-6 col-lg-3"><article class="value-card"><span>04</span><h3>JavaScript</h3><p class="mb-0">Busca local, filtro de reviews, newsletter demonstrativa e carregamento de notícias.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>01</span><h3>Conteúdo no banco</h3><p class="mb-0">Notícias e reviews vêm do banco de dados, com páginas próprias, categorias, filtros e paginação.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>02</span><h3>Contas e comentários</h3><p class="mb-0">Leitores criam conta, fazem login e comentam as reviews.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>03</span><h3>Painel admin</h3><p class="mb-0">Administradores publicam, editam e excluem notícias e reviews.</p></article></div>
+        <div class="col-md-6 col-lg-3"><article class="value-card"><span>04</span><h3>Busca e newsletter</h3><p class="mb-0">Busca no servidor em todo o site e cadastro real de e-mails na newsletter.</p></article></div>
       </div>
     </section>
 
