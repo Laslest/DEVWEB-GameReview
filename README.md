@@ -4,7 +4,7 @@ Aplicação web desenvolvida para o **Trabalho 2** da disciplina de Desenvolvime
 Ela transforma o site estático do Trabalho 1 (SavePoint) em uma aplicação Flask com
 banco de dados, formulários, autenticação e log.
 
-- **Aplicação no ar:** https://SEU_USUARIO.pythonanywhere.com
+- **Aplicação no ar:** https://laslest.pythonanywhere.com
 - **Código:** https://github.com/Laslest/DEVWEB-GameReview
 
 ---
