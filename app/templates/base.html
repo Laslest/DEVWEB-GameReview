@@ -46,6 +46,7 @@
               {% if current_user.is_admin %}
               <li><a class="dropdown-item" href="{{ url_for('admin.painel') }}">Painel admin</a></li>
               <li><a class="dropdown-item" href="{{ url_for('admin.nova_noticia') }}">Nova notícia</a></li>
+              <li><a class="dropdown-item" href="{{ url_for('admin.nova_review') }}">Nova review</a></li>
               <li><hr class="dropdown-divider"></li>
               {% endif %}
               <li><a class="dropdown-item" href="{{ url_for('auth.logout') }}">Sair</a></li>

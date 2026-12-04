@@ -4,7 +4,7 @@ from flask import Blueprint, abort, current_app, flash, redirect, render_templat
 from flask_login import current_user, login_required
 
 from .extensions import db
-from .forms import NoticiaForm
+from .forms import NoticiaForm, ReviewForm
 from .models import Comentario, Inscricao, Noticia, Review, Usuario
 from .utils import slugify
 
@@ -64,3 +64,26 @@ def nova_noticia():
         flash("Notícia publicada!", "success")
         return redirect(url_for("main.noticia", slug=noticia.slug))
     return render_template("admin/form.html", form=form, titulo="Nova notícia")
+
+
+def preencher_review(review, form):
+    """Copia os dados do form para a review (plataformas vira texto "pc ps5")."""
+    for campo in ("jogo", "titulo", "genero", "nota", "autor", "resumo", "conteudo", "imagem"):
+        setattr(review, campo, getattr(form, campo).data)
+    review.plataformas = " ".join(form.plataformas.data)
+
+
+@admin.route("/reviews/nova", methods=["GET", "POST"])
+@admin_required
+def nova_review():
+    form = ReviewForm()
+    if form.validate_on_submit():
+        review = Review(slug=slug_unico(Review, form.jogo.data))
+        preencher_review(review, form)
+        db.session.add(review)
+        db.session.commit()
+        current_app.logger.info("Review criada: %s nota=%s (por %s)",
+                                review.slug, review.nota, current_user.email)
+        flash("Review publicada!", "success")
+        return redirect(url_for("main.review", slug=review.slug))
+    return render_template("admin/form.html", form=form, titulo="Nova review")

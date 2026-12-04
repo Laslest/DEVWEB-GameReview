@@ -1,6 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import (BooleanField, EmailField, IntegerField, PasswordField, SelectField,
-                     StringField, SubmitField, TextAreaField)
+from wtforms import (BooleanField, EmailField, FloatField, IntegerField, PasswordField, SelectField,
+                     SelectMultipleField, StringField, SubmitField, TextAreaField, widgets)
 from wtforms.validators import DataRequired, Email, EqualTo, Length, NumberRange, ValidationError
 
 from .extensions import db
@@ -81,3 +81,28 @@ class NoticiaForm(FlaskForm):
                                validators=[NumberRange(min=1, max=60, message="Entre 1 e 60 minutos.")])
     destaque = BooleanField("Mostrar nos destaques da página inicial")
     enviar = SubmitField("Salvar notícia")
+
+
+class MultiCheckboxField(SelectMultipleField):
+    """Lista de checkboxes (o SelectMultipleField padrão vira um <select multiple>)."""
+    widget = widgets.ListWidget(prefix_label=False)
+    option_widget = widgets.CheckboxInput()
+
+
+class ReviewForm(FlaskForm):
+    jogo = StringField("Jogo", validators=[DataRequired(message="Informe o nome do jogo."), Length(max=120)])
+    titulo = StringField("Título da review", validators=[DataRequired(message="Informe o título."), Length(max=200)])
+    genero = StringField("Gênero", validators=[DataRequired(message="Informe o gênero."), Length(max=40)])
+    nota = FloatField("Nota (0 a 10)", validators=[
+        DataRequired(message="Informe a nota."),
+        NumberRange(min=0, max=10, message="A nota deve estar entre 0 e 10."),
+    ])
+    plataformas = MultiCheckboxField("Plataformas", choices=[
+        ("pc", "PC"), ("ps5", "PS5"), ("xbox", "Xbox"), ("switch", "Switch"),
+    ], validators=[DataRequired(message="Escolha pelo menos uma plataforma.")])
+    autor = StringField("Autor", validators=[DataRequired(message="Informe o autor."), Length(max=80)])
+    resumo = StringField("Resumo", validators=[DataRequired(message="Escreva um resumo."), Length(max=300)])
+    conteudo = TextAreaField("Análise completa", validators=[DataRequired(message="Escreva a análise.")],
+                             description="Separe os parágrafos com uma linha em branco.")
+    imagem = SelectField("Ilustração", choices=IMAGENS)
+    enviar = SubmitField("Salvar review")

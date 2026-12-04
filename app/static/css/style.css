@@ -554,3 +554,6 @@ img { max-width: 100%; display: block; }
 .form-box-wide { max-width: 820px; }
 .admin-section { background: var(--sp-surface); border: 1px solid var(--sp-line); padding: 1.25rem; margin-bottom: 1.5rem; }
 .admin-section .table { margin-bottom: 0; }
+.checkbox-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.checkbox-list li { display: flex; gap: .4rem; align-items: center; }
+.checkbox-list.is-invalid ~ .invalid-feedback { display: block; }
